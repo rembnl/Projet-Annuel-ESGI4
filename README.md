@@ -10,6 +10,17 @@ L'application est développée avec Flask et déployée dans un environnement co
 
 ## Fonctionnalités
 
+* Création automatique de l'infrastructure par le script d'automatisation à choix.
+
+  * 1) Déploiement complet / Mise à jour (Étapes 1 à 7).
+  * 2) Afficher l'état (Services et Conteneurs).
+  * 3) Modifier le nombre de conteneurs 'web' (Scale).
+  * 4) Arrêter la stack et supprimer les conteneurs.
+  * 5)
+   * a) Activation de l'autoscaling.
+   * b) Désactivation de l'autoscaling.
+  * 6) Quitter"
+
 * Saisie des informations de connexion à une machine distante :
 
   * Adresse IP
@@ -28,6 +39,7 @@ L'application est développée avec Flask et déployée dans un environnement co
 * Déploiement de l'application dans un cluster Docker Swarm
 
 * Répartition de charge via HAProxy
+
 
 ---
 
@@ -50,6 +62,9 @@ L'application est développée avec Flask et déployée dans un environnement co
 │       └── result-ansible.html
 ├── compose.yml
 ├── haproxy.cfg
+├── autoscaling.sg
+├── Provisionnement-projet-annuel.txt
+├── manage-swarm-autoscaling.sh
 └── README.md
 ```
 
@@ -59,6 +74,9 @@ L'application est développée avec Flask et déployée dans un environnement co
 
 ```
 Utilisateur
+      │
+      ▼
+manage-swarm-autoscaling
       │
       ▼
     HAProxy
@@ -91,6 +109,7 @@ Machine Ubuntu distante
 * HAProxy
 * HTML5 / CSS3
 * Ubuntu Server
+* Script bash
 
 ---
 
