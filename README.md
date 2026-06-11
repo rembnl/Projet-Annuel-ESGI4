@@ -209,6 +209,4 @@ http://IP_DU_SERVEUR
 
 ## Auteur
 
-Projet réalisé dans le cadre du projet annuel.
-
-Auteur : Rémi
+Projet réalisé dans le cadre du projet annuel par le groupe Lucas EVERAËRE, Hugo GOURMELEN et Remi BONNEL
