@@ -203,3 +203,15 @@ pre{
     }
 
 }
+
+.replica-info{
+    background:#e9f2ff;
+    color:#0d6efd;
+    border:1px solid #b6d4fe;
+    padding:10px;
+    border-radius:8px;
+    text-align:center;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:20px;
+}

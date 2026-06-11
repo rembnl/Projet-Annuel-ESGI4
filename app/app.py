@@ -1,10 +1,12 @@
 from flask import Flask, render_template, request
-import subprocess
+import subprocess, socket
 
 app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def index():
+
+    container_id = socket.gethostname()
 
     if request.method == "POST":
 
@@ -45,19 +47,19 @@ def index():
             error=result.stderr
         )
 
-    return render_template("index.html")
+    return render_template("index.html", container_id=container_id)
 
 
 @app.route("/stress_cpu")
 def stress_cpu():
     subprocess.Popen(["stress", "--cpu", "4", "--timeout", "30"])
-    return "Stress CPU lancé"
+    return "", 204
 
 
 @app.route("/stress_ram")
 def stress_ram():
     subprocess.Popen(["stress", "--vm", "2", "--vm-bytes", "512M", "--timeout", "30"])
-    return "Stress RAM lancé"
+    return "", 204
 
 
 if __name__ == "__main__":

@@ -13,6 +13,10 @@
 
 <div class="container">
 
+    <div class="replica-info">
+        Vous êtes connecté sur le conteneur {{ container_id }}
+    </div>
+
     <h2>Installation d'un serveur Web</h2>
 
     <form method="POST">
@@ -73,31 +77,45 @@
 
     <div class="footer-buttons">
 
-        <a href="/stress_cpu">
-            <button type="button" class="btn btn-danger">
-                Stress CPU
-            </button>
-        </a>
+        <button type="button" class="btn btn-danger" onclick="stressCPU()">
+            Stress CPU
+        </button>
 
-        <a href="/stress_ram">
-            <button type="button" class="btn btn-warning">
-                Stress RAM
-            </button>
-        </a>
+        <button type="button" class="btn btn-warning" onclick="stressRAM()">
+            Stress RAM
+        </button>
 
     </div>
 
 </footer>
 
 <script>
-document.querySelector("form").addEventListener("submit", function() {
+    document.querySelector("form").addEventListener("submit", function() {
 
-    document.getElementById("loading").style.display = "block";
+        document.getElementById("loading").style.display = "block";
 
-    const btn = document.getElementById("deploy-btn");
-    btn.disabled = true;
-    btn.innerText = "Provisionnement en cours...";
-});
+        const btn = document.getElementById("deploy-btn");
+        btn.disabled = true;
+        btn.innerText = "Provisionnement en cours...";
+    });
+
+
+    function stressCPU() {
+
+        fetch('/stress_cpu')
+            .then(() => {
+                alert("Stress CPU lancé pendant 30 secondes");
+            });
+    }
+
+    function stressRAM() {
+
+        fetch('/stress_ram')
+            .then(() => {
+                alert("Stress RAM lancé pendant 30 secondes");
+            });
+    }
+
 </script>
 
 </body>

@@ -2,6 +2,14 @@
 
 Toutes les évolutions notables du projet seront documentées dans ce fichier.
 
+## [v1.2] - 2026-06-11
+
+### Ajouté
+
+- Ajout des fonctions Javascript pour l'affichage de stress CPU et stress RAM
+
+- Ajout du hostname du conteneur sur l'interface web
+
 ## [v1.1] - 2026-06-11
 
 ### Ajouté
@@ -17,7 +25,6 @@ Toutes les évolutions notables du projet seront documentées dans ce fichier.
 - Désactivation du contrôle de clé SSH 
 
 - Intégration du mot de passe sudo dans les commandes de déclanchement
-  
   
   
 ### Corrigé
