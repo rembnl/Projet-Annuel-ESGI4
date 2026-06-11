@@ -1,9 +1,2 @@
-<<<<<<< HEAD
-docker build -t pannuel/flask-provisioning:latest ./app
-
-docker stack deploy -c compose.yml provisioning
-
-=======
 Lancer le script de management avec la commande : 
 ./manage-swarm-autoscaling.sh
->>>>>>> 94f7915 (Modification du script autoscaling pour optimisation et ajout de l'exécution du script autoscaling dans les choix du script manage-swarm.sh.)
