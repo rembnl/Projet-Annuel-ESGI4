@@ -133,7 +133,18 @@ Installe et démarre le service Nginx sur la machine distante.
 
 ---
 
-## Construction de l'image Docker
+## Déploiement automatique de l'infra
+
+Depuis la racine du projet :
+
+```bash
+./manage-swarm-autoscaling.sh
+```
+---
+
+## Méthode manuelle
+
+### Construction de l'image Docker
 
 Depuis la racine du projet :
 
@@ -143,7 +154,7 @@ docker build -t pannuel/flask-provisioning:latest ./app
 
 ---
 
-## Initialisation du cluster Docker Swarm
+### Initialisation du cluster Docker Swarm
 
 ```bash
 docker swarm init
@@ -151,7 +162,7 @@ docker swarm init
 
 ---
 
-## Déploiement de la stack
+### Déploiement de la stack
 
 ```bash
 docker stack deploy -c compose.yml provisioning
@@ -165,7 +176,7 @@ docker service ls
 
 ---
 
-## Suppression de la stack
+### Suppression de la stack
 
 ```bash
 docker stack rm provisioning
@@ -173,15 +184,15 @@ docker stack rm provisioning
 
 ---
 
-## Vérification des logs
+### Vérification des logs
 
-### HAProxy
+#### HAProxy
 
 ```bash
 docker service logs provisioning_haproxy
 ```
 
-### Flask
+#### Flask
 
 ```bash
 docker service logs provisioning_flask
