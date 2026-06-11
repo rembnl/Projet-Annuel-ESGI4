@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Déploiement Web</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="replica-info">
+        Vous êtes connecté sur le conteneur {{ container_id }}
+    </div>
+
+    <h2>Installation d'un serveur Web</h2>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Adresse IP</label>
+            <input type="text" name="ip" placeholder="192.168.1.10" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nom d'utilisateur</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mot de passe sudo</label>
+            <input type="password" name="sudo_password">
+        </div>
+
+        <div class="form-group">
+            <label>Service à installer</label>
+            <select name="service">
+                <option value="apache">Apache</option>
+                <option value="nginx">Nginx</option>
+            </select>
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+            id="deploy-btn">
+            Déployer
+        </button>
+    </form>
+
+    <div id="loading" style="display:none;">
+
+        <p class="loading-text">
+            Provisionnement en cours...
+        </p>
+
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+    </div>
+
+</div>
+
+ <hr>
+
+<footer class="page-footer">
+
+    <div class="footer-buttons">
+
+        <button type="button" class="btn btn-danger" onclick="stressCPU()">
+            Stress CPU
+        </button>
+
+        <button type="button" class="btn btn-warning" onclick="stressRAM()">
+            Stress RAM
+        </button>
+
+    </div>
+
+</footer>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function() {
+
+        document.getElementById("loading").style.display = "block";
+
+        const btn = document.getElementById("deploy-btn");
+        btn.disabled = true;
+        btn.innerText = "Provisionnement en cours...";
+    });
+
+
+    function stressCPU() {
+
+        fetch('/stress_cpu')
+            .then(() => {
+                alert("Stress CPU lancé pendant 30 secondes");
+            });
+    }
+
+    function stressRAM() {
+
+        fetch('/stress_ram')
+            .then(() => {
+                alert("Stress RAM lancé pendant 30 secondes");
+            });
+    }
+
+</script>
+
+</body>
+</html>

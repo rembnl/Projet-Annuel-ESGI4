@@ -7,6 +7,10 @@ services:
 
     ports:
       - "80:80"
+<<<<<<< HEAD
+=======
+      - "8404:8404"
+>>>>>>> 94f7915 (Modification du script autoscaling pour optimisation et ajout de l'exécution du script autoscaling dans les choix du script manage-swarm.sh.)
 
     configs:
       - source: haproxy_cfg
@@ -24,6 +28,7 @@ services:
 
   flask:
     image: pannuel/flask-provisioning:latest
+<<<<<<< HEAD
 
     networks:
       - webnet
@@ -33,6 +38,22 @@ services:
 
       restart_policy:
         condition: any
+=======
+    networks:
+      - webnet
+    deploy:
+      replicas: 1
+      endpoint_mode: dnsrr
+      restart_policy:
+        condition: any
+      resources:
+        limits:
+          cpus: '1.00'
+          memory: 256M
+        reservations:
+          cpus: '0.10'
+          memory: 128M
+>>>>>>> 94f7915 (Modification du script autoscaling pour optimisation et ajout de l'exécution du script autoscaling dans les choix du script manage-swarm.sh.)
 
 networks:
   webnet:
@@ -41,4 +62,8 @@ networks:
 
 configs:
   haproxy_cfg:
+<<<<<<< HEAD
     file: ./haproxy.cfg
+=======
+    file: ./haproxy.cfg
+>>>>>>> 94f7915 (Modification du script autoscaling pour optimisation et ajout de l'exécution du script autoscaling dans les choix du script manage-swarm.sh.)
