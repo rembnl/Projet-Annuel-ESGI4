@@ -1,0 +1,4 @@
+docker build -t pannuel/flask-provisioning:latest ./app
+
+docker stack deploy -c compose.yml provisioning
+

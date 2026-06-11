@@ -1,0 +1,21 @@
+---
+- name: Installation Nginx sur Ubuntu
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Mise à jour du cache APT
+      apt:
+        update_cache: yes
+
+    - name: Installation Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Démarrage du service Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes

@@ -1,0 +1,44 @@
+version: '3.9'
+
+services:
+
+  haproxy:
+    image: haproxy:latest
+
+    ports:
+      - "80:80"
+
+    configs:
+      - source: haproxy_cfg
+        target: /usr/local/etc/haproxy/haproxy.cfg
+
+    networks:
+      - webnet
+
+    deploy:
+      replicas: 1
+
+      placement:
+        constraints:
+          - node.role == manager
+
+  flask:
+    image: pannuel/flask-provisioning:latest
+
+    networks:
+      - webnet
+
+    deploy:
+      replicas: 3
+
+      restart_policy:
+        condition: any
+
+networks:
+  webnet:
+    driver: overlay
+    attachable: true
+
+configs:
+  haproxy_cfg:
+    file: ./haproxy.cfg
