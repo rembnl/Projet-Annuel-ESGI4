@@ -11,6 +11,7 @@ def index():
         ip = request.form["ip"]
         username = request.form["username"]
         password = request.form["password"]
+        sudo_password = request.form["sudo_password"]
         service = request.form["service"]
 
         if service == "apache":
@@ -27,7 +28,9 @@ def index():
         "-u",
         username,
         "--extra-vars",
-        f"ansible_password={password}"
+        f"ansible_password={password} ansible_become_password={sudo_password}",
+         "-e",
+        "ansible_ssh_common_args='-o StrictHostKeyChecking=no'"
         ]
 
         result = subprocess.run(
