@@ -2,6 +2,19 @@
 
 Toutes les évolutions notables du projet seront documentées dans ce fichier.
 
+## [v1.3] - 2026-06-11
+
+### Ajouté
+
+- Ajout du script autoscaling.sh
+
+- Ajout du script manage-swarm-autoscaling.sh
+
+- Modification mineures sur compose.yml et haproxy.cfg
+
+- Modification de Provisionnement-projet-annuel.txt pour coller avec le nouveau script d'automatisation.
+
+
 ## [v1.2] - 2026-06-11
 
 ### Ajouté
