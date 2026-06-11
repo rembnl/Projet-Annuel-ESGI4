@@ -17,8 +17,8 @@ L'application est développée avec Flask et déployée dans un environnement co
   * 3) Modifier le nombre de conteneurs 'web' (Scale).
   * 4) Arrêter la stack et supprimer les conteneurs.
   * 5)
-   * a) Activation de l'autoscaling.
-   * b) Désactivation de l'autoscaling.
+	* i) Activation de l'autoscaling.
+	* ii) Désactivation de l'autoscaling.
   * 6) Quitter"
 
 * Saisie des informations de connexion à une machine distante :
