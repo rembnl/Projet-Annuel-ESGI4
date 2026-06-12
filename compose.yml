@@ -4,41 +4,22 @@ services:
 
   haproxy:
     image: haproxy:latest
-
     ports:
       - "80:80"
-<<<<<<< HEAD
-=======
       - "8404:8404"
->>>>>>> 94f7915 (Modification du script autoscaling pour optimisation et ajout de l'exécution du script autoscaling dans les choix du script manage-swarm.sh.)
-
     configs:
       - source: haproxy_cfg
         target: /usr/local/etc/haproxy/haproxy.cfg
-
     networks:
       - webnet
-
     deploy:
       replicas: 1
-
       placement:
         constraints:
           - node.role == manager
 
   flask:
     image: pannuel/flask-provisioning:latest
-<<<<<<< HEAD
-
-    networks:
-      - webnet
-
-    deploy:
-      replicas: 3
-
-      restart_policy:
-        condition: any
-=======
     networks:
       - webnet
     deploy:
@@ -53,7 +34,6 @@ services:
         reservations:
           cpus: '0.10'
           memory: 128M
->>>>>>> 94f7915 (Modification du script autoscaling pour optimisation et ajout de l'exécution du script autoscaling dans les choix du script manage-swarm.sh.)
 
 networks:
   webnet:
@@ -62,8 +42,4 @@ networks:
 
 configs:
   haproxy_cfg:
-<<<<<<< HEAD
     file: ./haproxy.cfg
-=======
-    file: ./haproxy.cfg
->>>>>>> 94f7915 (Modification du script autoscaling pour optimisation et ajout de l'exécution du script autoscaling dans les choix du script manage-swarm.sh.)

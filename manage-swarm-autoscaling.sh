@@ -162,9 +162,21 @@ stop_stack() {
     else
         echo -e "${RED}Erreur lors de la suppression de la stack.${NC}"
     fi
-    echo -e "${YELLOW}-> Suppression de l'image pannuel/flask-provisioning:latest.${NC}"
-    sudo docker rmi pannuel/flask-provisioning:latest
-    echo -e "${GREEN}-> Image supprimée.${NC}"
+
+    echo -e "${YELLOW}-> Nettoyage des images en cours...${NC}"
+    sleep 2
+    if [ -n "$(sudo docker images -q)" ]; then
+	    sudo docker rmi $(sudo docker images -q)
+	    echo -e "${GREEN}-> Toutes les images ont été supprimées.${NC}"
+    else
+	    echo -e "${GREEN}-> Aucune image restante.${NC}"
+    fi
+
+#    echo -e "${YELLOW}-> Suppression de l'image pannuel/flask-provisioning:latest.${NC}"
+#    sudo docker rmi pannuel/flask-provisioning:latest
+#    sudo docker rmi haproxy
+#    sudo docker rmi nginx
+#    echo -e "${GREEN}-> Image supprimée.${NC}"
 }
 
 # --- FONCTIONS AUTOSCALING (START / STOP) ---

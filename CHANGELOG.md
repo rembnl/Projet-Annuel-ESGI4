@@ -2,6 +2,15 @@
 
 Toutes les évolutions notables du projet seront documentées dans ce fichier.
 
+## [v1.4] - 2026-06-12
+
+### Ajouté
+
+- Ajout de la suppression des images docker dans le script manage-swarm-autoscaling.sh.
+
+- Correction des bugs identifés dans les fichiers.
+
+
 ## [v1.3] - 2026-06-11
 
 ### Ajouté
