@@ -48,8 +48,7 @@ do
     if [ -z "$CURRENT_REPLICAS" ] || ! [[ "$CURRENT_REPLICAS" =~ ^[0-9]+$ ]]; then
         CURRENT_REPLICAS=1
     fi
-
-    # --- NOUVELLE MÉTHODE HÔTE : RECUPÉRATION VIA TOP ---
+    
     # On récupère les valeurs 'us' (user) et 'sy' (system) de top, on remplace la virgule par un point
     TOP_CPU_RAW=$(top -bn1 | grep -E "^(%Cpu|%Cpu\(s\))" | sed 's/,/./g')
     
@@ -70,7 +69,7 @@ do
     # Variable pour détecter si l'hôte est en situation d'urgence
     HOST_EMERGENCY=false
     if [ "$HOST_CPU" -ge "$HOST_CRITICAL_THRESHOLD" ]; then
-        echo "🚨 ATTENTION : L'hôte est saturé (> ${HOST_CRITICAL_THRESHOLD}%) ! Activation du mode protection."
+        echo " ATTENTION : L'hôte est saturé (> ${HOST_CRITICAL_THRESHOLD}%) ! Activation du mode protection."
         HOST_EMERGENCY=true
     fi
 
@@ -113,7 +112,7 @@ do
             COUNT_UNDER_DOWN=$((COUNT_UNDER_DOWN + 1))
         fi
 
-        # --- CAS D'URGENCE CRITIQUE (RÈGLE DU COUPE-CIRCUIT) ---
+        # --- CAS D'URGENCE CRITIQUE ---
         if [ "$HOST_EMERGENCY" = true ] && [ "$CPU_INT" -ge "$CPU_THRESHOLD_UP" ]; then
             echo "💀 CRITICAL KILL : Le conteneur [$NAME] dépasse son seuil CPU alors que l'hôte étouffe. Suppression immédiate."
             docker rm -f $CONTAINER
