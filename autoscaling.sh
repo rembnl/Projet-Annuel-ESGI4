@@ -69,7 +69,7 @@ do
     # Variable pour détecter si l'hôte est en situation d'urgence
     HOST_EMERGENCY=false
     if [ "$HOST_CPU" -ge "$HOST_CRITICAL_THRESHOLD" ]; then
-        echo " ATTENTION : L'hôte est saturé (> ${HOST_CRITICAL_THRESHOLD}%) ! Activation du mode protection."
+        echo "ATTENTION : L'hôte est saturé (> ${HOST_CRITICAL_THRESHOLD}%) ! Activation du mode protection."
         HOST_EMERGENCY=true
     fi
 
@@ -114,7 +114,7 @@ do
 
         # --- CAS D'URGENCE CRITIQUE ---
         if [ "$HOST_EMERGENCY" = true ] && [ "$CPU_INT" -ge "$CPU_THRESHOLD_UP" ]; then
-            echo "💀 CRITICAL KILL : Le conteneur [$NAME] dépasse son seuil CPU alors que l'hôte étouffe. Suppression immédiate."
+            echo "CRITICAL KILL : Le conteneur [$NAME] dépasse son seuil CPU alors que l'hôte étouffe. Suppression immédiate."
             docker rm -f $CONTAINER
             TOTAL_CONTAINERS=$((TOTAL_CONTAINERS - 1))
             if [ "$CONTAINER_OVER_LIMIT" = true ]; then COUNT_OVER_UP=$((COUNT_OVER_UP - 1)); fi
@@ -129,7 +129,7 @@ do
 
     # Si l'hôte était en urgence, on stoppe la logique d'autoscaling standard pour ce cycle
     if [ "$HOST_EMERGENCY" = true ]; then
-        echo "⚠️ Logique d'autoscaling gelée pour protéger l'hôte."
+        echo "Logique d'autoscaling gelée pour protéger l'hôte."
         echo "Prochain contrôle dans ${CHECK_INTERVAL}s..."
         sleep $CHECK_INTERVAL
         continue
@@ -161,7 +161,7 @@ do
     if [ "$SCALE_UP" = true ]; then
         NEW_REPLICAS=$((CURRENT_REPLICAS + 1))
         if [ "$NEW_REPLICAS" -le "$MAX_REPLICAS" ]; then
-            echo "🔥 UNANIMITÉ ATTEINTE : TOUS les conteneurs sont pleins. SCALE UP -> $NEW_REPLICAS replicas"
+            echo "UNANIMITÉ ATTEINTE : TOUS les conteneurs sont pleins. SCALE UP -> $NEW_REPLICAS replicas"
             docker service scale ${SERVICE}=${NEW_REPLICAS}
             LAST_SCALE=$NOW
         fi
@@ -170,7 +170,7 @@ do
     elif [ "$SCALE_DOWN" = true ]; then
         NEW_REPLICAS=$((CURRENT_REPLICAS - 1))
         if [ "$NEW_REPLICAS" -ge "$MIN_REPLICAS" ]; then
-            echo "❄️ RETOUR AU CALME GLOBAL : SCALE DOWN -> $NEW_REPLICAS replicas"
+            echo "RETOUR AU CALME GLOBAL : SCALE DOWN -> $NEW_REPLICAS replicas"
             docker service scale ${SERVICE}=${NEW_REPLICAS}
             LAST_SCALE=$NOW
         fi
